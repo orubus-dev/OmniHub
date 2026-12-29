@@ -47,24 +47,8 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "platform-tools" > /dev/null
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list_installed | head -20 || true
 
-      - name: Restore Gradle Wrapper
-        run: |
-          set -e
-          mkdir -p gradle/wrapper
-          curl -fsSL -o gradle/wrapper/gradle-wrapper.jar \
-            "https://raw.githubusercontent.com/gradle/gradle/v8.7.0/gradle/wrapper/gradle-wrapper.jar"
-          curl -fsSL -o gradlew \
-            "https://raw.githubusercontent.com/gradle/gradle/v8.7.0/gradlew"
-          chmod +x gradlew
-          printf '%s\n' \
-            'distributionBase=GRADLE_USER_HOME' \
-            'distributionPath=wrapper/dists' \
-            'distributionUrl=https\://services.gradle.org/distributions/gradle-8.7-bin.zip' \
-            'networkTimeout=60000' \
-            'validateDistributionUrl=true' \
-            'zipStoreBase=GRADLE_USER_HOME' \
-            'zipStorePath=wrapper/dists' \
-            > gradle/wrapper/gradle-wrapper.properties
+      - name: Use the checked-in Gradle wrapper
+        run: chmod +x gradlew
 
       - name: Prime Gradle distribution (retry — services.gradle.org stalls on new runner images)
         run: |
